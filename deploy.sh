@@ -4,7 +4,7 @@
 # .gitattributes keeps the repo's own files (this script, CNAME) out. Swaps the folder whole, so a visitor never
 # sees half a deploy.
 set -eu
-host=${1:-31.31.207.158}
+host=${1:-89.108.113.24}
 cd "$(dirname "$0")"
 git diff --quiet HEAD -- . || echo "note: uncommitted changes are NOT published" >&2
 git archive --format=tar HEAD | ssh -o BatchMode=yes root@"$host" '
