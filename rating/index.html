@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рейтинг игроков — Генератор номеров</title>
-<meta name="description" content="Рейтинг игроков «Генератора номеров»: кто сгенерировал больше всех номеров за сезон, у кого самый дорогой номер и кто победил в прошлых сезонах. Android и браузер.">
+<meta name="description" content="Рейтинг игроков «Генератора номеров»: кто сгенерировал больше всех номеров за сезон, у кого самый дорогой номер, самый большой баланс и самая дорогая коллекция, и кто победил в прошлых сезонах. Android и браузер.">
 <link rel="canonical" href="https://generator-nomerov.ru/rating/">
 <link rel="icon" href="/numgen-icon.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="/numgen-icon.jpg">
@@ -53,6 +53,7 @@
     border-radius: 999px; font-size: 14px; font-weight: 600; }
   .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
+  .caption { color: var(--muted); font-size: 14px; text-align: center; margin: 18px 0 0; }
   .note { color: var(--muted); text-align: center; margin: 40px 0 12px; }
   .more { display: block; margin: 12px auto 0; background: transparent; border: 1px solid var(--border); color: var(--text);
     padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; }
@@ -150,7 +151,8 @@
   <div class="tabs" role="group" aria-label="Таблица">
     <button type="button" data-tab="spins" aria-pressed="true">Сгенерировано</button>
     <button type="button" data-tab="best" aria-pressed="false">Самый дорогой номер</button>
-    <button type="button" data-tab="serial" aria-pressed="false">Экземпляры</button>
+    <button type="button" data-tab="balance" aria-pressed="false">Баланс</button>
+    <button type="button" data-tab="value" aria-pressed="false">Коллекция</button>
     <button type="button" data-tab="seasons" aria-pressed="false">Сезоны</button>
   </div>
 

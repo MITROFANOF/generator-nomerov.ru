@@ -40,12 +40,10 @@ test('an unknown format, a text off its pattern or no plate draws nothing', () =
   for (const f of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) assert.strictEqual(F.plateOf('A1', f, 0), null, f);
 });
 
-test('numbers, prices, serials, rewards and names read as in the game', () => {
+test('numbers, prices, rewards and names read as in the game', () => {
   assert.strictEqual(F.count(4142185), `4${nb}142${nb}185`);
   assert.strictEqual(F.count(7), '7');
   assert.strictEqual(F.money(145762500), `145${nb}762${nb}500${nb}₽`);
-  assert.strictEqual(F.serial('android', 12), '#12');
-  assert.strictEqual(F.serial('web', 12), '№12');
   assert.strictEqual(F.reward(2500), `+2${nb}500${nb}$`);
   assert.strictEqual(F.playerName({ name: '', tag: '7396' }), 'Игрок 7396');
   assert.strictEqual(F.playerName({ name: 'Ваня', tag: '7396' }), 'Ваня');
@@ -77,4 +75,7 @@ test('the view lives in the hash, and anything else in it is the default view', 
   assert.deepStrictEqual(F.parseHash(''), { list: 'android', tab: 'spins' });
   assert.deepStrictEqual(F.parseHash('#evil/<img>'), { list: 'android', tab: 'spins' });
   assert.deepStrictEqual(F.parseHash('#web'), { list: 'web', tab: 'spins' });
+  assert.deepStrictEqual(F.parseHash('#web/value'), { list: 'web', tab: 'value' });
+  assert.deepStrictEqual(F.parseHash('#android/serial'), { list: 'android', tab: 'spins' }, 'the retired tab');
+  assert.ok(F.isWealth('balance') && F.isWealth('value') && !F.isWealth('best'));
 });

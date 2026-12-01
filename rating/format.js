@@ -45,7 +45,6 @@
   const nb = '\u00a0';
   const count = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, nb);
   const money = n => `${count(n)}${nb}₽`;
-  const serial = (list, n) => (list === 'web' ? `№${n}` : `#${n}`);
   const reward = n => `+${count(n)}${nb}$`;
   const playerName = row => row.name || (row.tag ? `Игрок ${row.tag}` : 'Игрок');
   const metricName = m => (m === 'best' ? 'Самый дорогой номер' : 'Сгенерировано');
@@ -74,7 +73,12 @@
   }
 
   const Lists = ['android', 'web'];
-  const Tabs = ['spins', 'best', 'serial', 'seasons'];
+  // As the game's own board (LeaderboardView.Tabs): «Экземпляры» left it, «Баланс» and «Коллекция» came; an old
+  // '#…/serial' link opens «Сгенерировано».
+  const Tabs = ['spins', 'best', 'balance', 'value', 'seasons'];
+
+  /** The wealth tabs: the current state, not a season's (spec 2026-11-29-wealth-boards-design in the game's repo). */
+  const isWealth = tab => tab === 'balance' || tab === 'value';
 
   /** '#web/best' → {list: 'web', tab: 'best'}; anything unknown is the default. */
   function parseHash(hash) {
@@ -82,5 +86,5 @@
     return { list: Lists.includes(list) ? list : 'android', tab: Tabs.includes(tab) ? tab : 'spins' };
   }
 
-  return { plateOf, count, money, serial, reward, playerName, metricName, ago, seasonLine, seasonCaption, parseHash };
+  return { plateOf, count, money, reward, isWealth, playerName, metricName, ago, seasonLine, seasonCaption, parseHash };
 });

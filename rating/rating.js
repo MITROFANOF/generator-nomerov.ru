@@ -44,7 +44,8 @@
   }
 
   function valueEl(row, tab, list) {
-    if (tab !== 'best') return el('span', 'val', tab === 'serial' ? F.serial(list, row.value) : F.count(row.value));
+    if (F.isWealth(tab)) return el('span', 'val', F.money(row.value));
+    if (tab !== 'best') return el('span', 'val', F.count(row.value));
     const box = el('span', 'val val--best');
     const plate = plateEl(row);
     if (plate) box.append(plate);
@@ -85,12 +86,19 @@
     return box;
   }
 
+  const WealthNotes = {
+    balance: 'Все кошельки игрока в рублях по курсам игры, сейчас',
+    value: 'Цена всех номеров игрока — в коллекции, в сейфе и на машинах, сейчас',
+  };
+
   function board() {
     const { list, tab } = view;
-    if (tab !== 'serial' && !data.open) return el('p', 'note', F.seasonLine(data));
+    // The wealth tabs are the current state, not the season's: they stand between seasons too.
+    if (!F.isWealth(tab) && !data.open) return el('p', 'note', F.seasonLine(data));
     const rows = (data.lists[list] && data.lists[list][tab]) || [];
-    if (rows.length === 0) return el('p', 'note', 'Пока здесь никого нет');
     const box = el('div');
+    if (WealthNotes[tab]) box.append(el('p', 'caption', WealthNotes[tab]));
+    if (rows.length === 0) { box.append(el('p', 'note', 'Пока здесь никого нет')); return box; }
     box.append(podium(rows.slice(0, 3), tab, list));
     if (rows.length > 3) box.append(table(rows.slice(3), tab, list));
     return box;
