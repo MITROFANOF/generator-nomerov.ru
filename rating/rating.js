@@ -141,7 +141,13 @@
     $('rating-meta').textContent = `${F.seasonLine(data)} · ${F.ago(data.at, Date.now())}`;
   }
 
+  // The season's «Самый дорогой номер» switched off on the server (bestTab: false): the tab hides as in the game, and a
+  // link to it opens «Сгенерировано». A snapshot without the flag has it on.
+  const bestOff = () => !!data && data.bestTab === false;
+
   function render() {
+    if (bestOff() && view.tab === 'best') view = { ...view, tab: 'spins' };
+    for (const b of document.querySelectorAll('[data-tab="best"]')) b.hidden = bestOff();
     for (const b of document.querySelectorAll('[data-list]')) b.setAttribute('aria-pressed', String(b.dataset.list === view.list));
     for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === view.tab));
     if (!data) return;
