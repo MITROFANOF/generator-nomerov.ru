@@ -44,7 +44,7 @@ test('numbers, prices, rewards and names read as in the game', () => {
   assert.strictEqual(F.count(4142185), `4${nb}142${nb}185`);
   assert.strictEqual(F.count(7), '7');
   assert.strictEqual(F.money(145762500), `145${nb}762${nb}500${nb}₽`);
-  assert.strictEqual(F.reward(2500), `+2${nb}500${nb}$`);
+  assert.strictEqual(F.reward(2500), `+2${nb}500${nb}₿`);
   assert.strictEqual(F.playerName({ name: '', tag: '7396' }), 'Игрок 7396');
   assert.strictEqual(F.playerName({ name: 'Ваня', tag: '7396' }), 'Ваня');
   assert.strictEqual(F.playerName({ name: '', tag: '' }), 'Игрок');

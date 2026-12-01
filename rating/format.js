@@ -45,7 +45,7 @@
   const nb = '\u00a0';
   const count = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, nb);
   const money = n => `${count(n)}${nb}₽`;
-  const reward = n => `+${count(n)}${nb}$`;
+  const reward = n => `+${count(n)}${nb}₿`;
   const playerName = row => row.name || (row.tag ? `Игрок ${row.tag}` : 'Игрок');
   const metricName = m => (m === 'best' ? 'Самый дорогой номер' : 'Сгенерировано');
 
