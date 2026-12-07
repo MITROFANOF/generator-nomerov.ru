@@ -86,18 +86,19 @@
     return box;
   }
 
-  const WealthNotes = {
+  const StandingNotes = {
+    total: 'Все номера, сгенерированные игроком за всё время',
     balance: 'Все кошельки игрока в рублях по курсам игры, сейчас',
     value: 'Цена всех номеров игрока — в коллекции, в сейфе и на машинах, сейчас',
   };
 
   function board() {
     const { list, tab } = view;
-    // The wealth tabs are the current state, not the season's: they stand between seasons too.
-    if (!F.isWealth(tab) && !data.open) return el('p', 'note', F.seasonLine(data));
+    // The standing tabs are the current state, not the season's: they stand between seasons too.
+    if (!F.isStanding(tab) && !data.open) return el('p', 'note', F.seasonLine(data));
     const rows = (data.lists[list] && data.lists[list][tab]) || [];
     const box = el('div');
-    if (WealthNotes[tab]) box.append(el('p', 'caption', WealthNotes[tab]));
+    if (StandingNotes[tab]) box.append(el('p', 'caption', StandingNotes[tab]));
     if (rows.length === 0) { box.append(el('p', 'note', 'Пока здесь никого нет')); return box; }
     box.append(podium(rows.slice(0, 3), tab, list));
     if (rows.length > 3) box.append(table(rows.slice(3), tab, list));

@@ -78,4 +78,7 @@ test('the view lives in the hash, and anything else in it is the default view', 
   assert.deepStrictEqual(F.parseHash('#web/value'), { list: 'web', tab: 'value' });
   assert.deepStrictEqual(F.parseHash('#android/serial'), { list: 'android', tab: 'spins' }, 'the retired tab');
   assert.ok(F.isWealth('balance') && F.isWealth('value') && !F.isWealth('best'));
+  assert.deepStrictEqual(F.parseHash('#android/total'), { list: 'android', tab: 'total' });
+  assert.ok(F.isStanding('total') && F.isStanding('balance') && !F.isStanding('spins') && !F.isStanding('best'));
+  assert.ok(!F.isWealth('total'), '«За всё время» counts spins, not roubles');
 });
